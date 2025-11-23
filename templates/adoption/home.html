@@ -1,0 +1,34 @@
+{% extends "adoption/base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="home-container">
+    <span class="find-soulmate-btn">★ FIND YOUR SOULMATE</span>
+    <h1><strong>ADOPT</strong> <span class="highlight">PURE</span> <strong>LOVE</strong></h1>
+    <p>ARF ARF ARF</p>
+    <div class="buttons">
+        <a href="{% url 'adopt' %}" class="btn find-pet">❤️ Find a Pet</a>
+        <a href="{% url 'contact' %}" class="btn contact-us">📞 Contact Us</a>
+    </div>
+    <!-- <div class="stats">
+        <div>
+            <span class="stat-number">0</span>
+            <span class="stat-label">ADOPTIONS</span>
+        </div>
+        <div>
+            <span class="stat-number">6</span>
+            <span class="stat-label">WAITING</span>
+        </div>
+    </div> -->
+    <!-- <div class="pet-image-container">
+        
+        <div class="icon bone">🦴</div>
+        <div class="icon paws">🐾</div>
+    </div>
+    <div class="carousel-indicators">
+        <span class="active"></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div> -->
+</div>
+{% endblock %}

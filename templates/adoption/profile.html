@@ -1,0 +1,72 @@
+{% extends "adoption/base.html" %}{% load static %}
+
+{% block title %}user profile{% endblock %}
+{% block content %}
+<section class="profile-page">
+  <h1 class="profile-title">
+    User <span>Profile</span>
+  </h1>
+
+  <div class="profile-grid">
+    <div class="profile-left">
+      <div class="profile-photo-wrapper">
+        <img src="{% static 'images/profile.jpeg' %}"alt="User avatar">
+      </div>
+
+      <h2 class="profile-name">
+        {{ user_name }} <span class="edit-icon">✎</span>
+      </h2>
+      <p class="profile-tagline">‘{{ tagline }}’</p>
+
+      <div class="profile-section">
+        <div class="section-header">
+          <h3>Contact Details</h3>
+          <span class="edit-icon">✎</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">{{ email }}</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Contact number</span>
+          <span class="contact-value">{{ phone }}</span>
+        </div>
+      </div>
+
+      <div class="profile-section">
+        <h3>To adopt</h3>
+        <div class="to-adopt-list">
+          <img src="{% static 'images/meow.webp' %}" alt="Pet 1">
+          <img src="{% static 'images/dog_profile.jpg' %}" alt="Pet 2">
+          <button class="add-pet-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="profile-right">
+      <div class="profile-section">
+        <div class="section-header">
+          <h3>Pet Preferences and Lifestyle</h3>
+          <span class="edit-icon">✎</span>
+        </div>
+        <ul class="preferences-list">
+          {% for item in preferences %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="profile-section history-section">
+        <h3>Application History Status</h3>
+        <div class="history-layout">
+          <div class="history-chart"></div>
+          <div class="history-legend">
+            <div><span class="dot dot-approved"></span> approved ({{ history_stats.approved }})</div>
+            <div><span class="dot dot-pending"></span> pending ({{ history_stats.pending }})</div>
+            <div><span class="dot dot-rejected"></span> rejected ({{ history_stats.rejected }})</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
