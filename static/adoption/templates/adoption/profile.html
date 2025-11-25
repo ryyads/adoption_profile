@@ -1,0 +1,86 @@
+{% extends "adoption/base.html" %}
+{% load static %}
+{% block title %}user_profile{% endblock %}
+{% block content %}
+
+  <section class="profile-page">
+    <h1 class="profile-title">
+      User <span>Profile</span>
+    </h1>
+
+    <div class="profile-grid">
+      <div class="profile-left">
+        <div class="profile-photo-wrapper">
+          <img src="{% static 'images/profile.jpeg' %}" alt="User avatar">
+        </div>
+
+        <h2 class="profile-name">
+          {{ user_name }} <a href="{% url 'edit_profile' %}" class="edit-icon">✏️</a>
+        </h2>
+        <p class="profile-tagline">‘{{ tagline }}’</p>
+
+        <div class="profile-section">
+          <div class="section-header">
+            <h3>Contact Details</h3>
+            <a href="{% url 'edit_profile' %}" class="edit-icon">✏️</a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">Email</span>
+            <span class="contact-value">{{ email }}</span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">Contact number</span>
+            <span class="contact-value">{{ phone }}</span>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <h3>Favorites ❤️</h3>
+          <div class="to-adopt-list">
+            {% for favorite in favorites %}
+              <img src="{{ favorite.pet.image.url }}" alt="{{ favorite.pet.name }}">
+            {% endfor %}
+            <a href="{% url 'add_favorite' %}" class="add-pet-btn">+</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-right">
+        <div class="profile-section">
+          <div class="section-header">
+            <h3>Pet Preferences and Lifestyle</h3>
+            <a href="{% url 'edit_profile' %}" class="edit-icon">✏️</a>
+          </div>
+          <ul class="preferences-list">
+            {% for item in preferences %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="profile-section history-section">
+          <h3>Application History Status</h3>
+          <div class="history-layout">
+            <div class="history-chart" style="background: conic-gradient(#e78f2a 0 33%, #f3e8a0 33% 66%, #d43b2b 66% 100%);">
+              <!-- Placeholder for chart; add JS like Chart.js here -->
+            </div>
+            <div class="history-legend">
+              <div class="legend-row">
+                <span class="legend-dot legend-approved"></span>
+                <span>Approved ({{ history_stats.approved }})</span>
+              </div>
+              <div class="legend-row">
+                <span class="legend-dot legend-pending"></span>
+                <span>Pending ({{ history_stats.pending }})</span>
+              </div>
+              <div class="legend-row">
+                <span class="legend-dot legend-rejected"></span>
+                <span>Rejected ({{ history_stats.rejected }})</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

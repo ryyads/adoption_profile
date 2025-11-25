@@ -1,0 +1,14 @@
+{% extends "adoption/base.html" %}
+{% load static %}
+{% block title %}edit_profile{% endblock %}
+{% block content %}
+<div class="profile-page">
+    <h1>Edit Profile</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn find-pet">Save</button>
+    </form>
+    <a href="{% url 'user_profile' %}" class="btn contact-us">Back to Profile</a>
+</div>
+{% endblock %}

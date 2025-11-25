@@ -1,0 +1,14 @@
+{% extends "adoption/base.html" %}
+{% load static %}
+{% block title %}user_profile{% endblock %}
+{% block content %}
+<div class="home-container">
+    <h1>Login</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn find-pet">Login</button>
+    </form>
+    <p>Don't have an account? <a href="{% url 'admin:auth_user_add' %}" class="btn contact-us">Register via Admin</a></p>
+</div>
+{% endblock %}

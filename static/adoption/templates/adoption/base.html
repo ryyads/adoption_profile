@@ -1,0 +1,67 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<!-- <img src="{% static 'images/logo.png' %}" alt="logo"> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ADOPTION - {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <img src="{% static 'images/logo.png' %}" alt="Pawsom Logo" />
+            <span>ADOPT A FURBABY</span>
+        </div>
+        <nav>
+            <ul>
+                <li class="{% if request.path == '/' %}active{% endif %}">
+                    <a href="{% url 'home' %}">
+                        <span class="icon">🏠</span> Home
+                    </a>
+                </li>
+                <li class="{% if request.path == '/adopt/' %}active{% endif %}">
+                    <a href="{% url 'adopt' %}">
+                        <span class="icon">♡</span> Adopt
+                    </a>
+                </li>
+                <li class="{% if request.path == '/about/' %}active{% endif %}">
+                    <a href="{% url 'about' %}">
+                        <span class="icon">ℹ</span> About
+                    </a>
+                </li>
+                <li class="{% if request.path == '/faq/' %}active{% endif %}">
+                    <a href="{% url 'faq' %}">
+                        <span class="icon">?</span> FAQ
+                    </a>
+                </li>
+                <li class="{% if request.path == '/contact/' %}active{% endif %}">
+                    <a href="{% url 'contact' %}">
+                        <span class="icon">✉</span> Contact
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-bottom">
+            {% if user.is_authenticated %}
+                <a href="{% url 'user_profile' %}" class="nav-pill {% if 'profile' in request.path %}active-pill{% endif %}" aria-label="User profile">
+                    <img src="{% static 'images/profile.jpeg' %}" alt="user avatar" class="pill-avatar-img" />
+                    <span class="pill-text">User Profile</span>
+                </a>
+                <a href="{% url 'sign_out' %}" class="btn-signout">Sign Out</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn-signout">
+                    <span class="icon">🔑</span> Sign In
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>

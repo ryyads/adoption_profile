@@ -1,0 +1,48 @@
+{% extends "adoption/base.html" %}
+{% load static %}
+{% block title %}home{% endblock %}
+{% block content %}
+<div class="home-container">
+    <!-- <div class="find-soulmate-btn">
+        <a href="#">Find your soulmate</a>
+    </div> -->
+    <h1>
+        Find your <strong>perfect</strong> <span class="highlight">pet</span>
+    </h1>
+    <p>
+        Adopt a pet and give them a loving home. Browse our available pets and start your journey today.
+    </p>
+    <div class="buttons">
+        <a href="{% url 'adopt' %}" class="btn find-pet">
+            <span class="icon">🐕</span> Find a Pet
+        </a>
+        <a href="{% url 'contact' %}" class="btn contact-us">
+            <span class="icon">📞</span> Contact Us
+        </a>
+    </div>
+    <!-- <div class="stats">
+        <div>
+            <div class="stat-number">100+</div>
+            <div class="stat-label">Pets Adopted</div>
+        </div>
+        <div>
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Happy Families</div>
+        </div>
+        <div>
+            <div class="stat-number">5</div>
+            <div class="stat-label">Years of Service</div>
+        </div>
+    </div>
+    <div class="pet-image-container">
+
+        <div class="icon bone">🦴</div>
+        <div class="icon paws">🐾</div>
+    </div> -->
+    <!-- <div class="carousel-indicators">
+        <span class="active"></span>
+        <span></span>
+        <span></span>
+    </div> -->
+</div>
+{% endblock %}
